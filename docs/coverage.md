@@ -13,6 +13,6 @@
 | ATT&CK T1110.003 | okta_password_spray |
 | ATT&CK T1213 | pg_phi_read_unexpected_role |
 | ATT&CK T1528 | entra_risky_oauth_consent |
-| ATT&CK T1562 | pg_audit_tampering |
 | ATT&CK T1567 | agent_egress_blocked |
 | ATT&CK T1621 | okta_mfa_fatigue |
+| ATT&CK T1685 | pg_audit_tampering |
