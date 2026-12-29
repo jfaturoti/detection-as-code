@@ -64,12 +64,6 @@
       "enabled": true
     },
     {
-      "techniqueID": "T1562",
-      "score": 1,
-      "comment": "pg_audit_tampering",
-      "enabled": true
-    },
-    {
       "techniqueID": "T1567",
       "score": 1,
       "comment": "agent_egress_blocked",
@@ -79,6 +73,12 @@
       "techniqueID": "T1621",
       "score": 1,
       "comment": "okta_mfa_fatigue",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1685",
+      "score": 1,
+      "comment": "pg_audit_tampering",
       "enabled": true
     }
   ]
