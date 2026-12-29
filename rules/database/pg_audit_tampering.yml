@@ -5,12 +5,12 @@ status: test
 runbook: docs/runbooks/pg_audit_tampering.md
 description: Someone changed pgaudit.log or log settings, or dropped the pgaudit extension, which would blind database monitoring.
 references:
-  - https://attack.mitre.org/techniques/T1562/
+  - https://attack.mitre.org/techniques/T1685/
 author: John Faturoti
 date: 2026-12-28
 tags:
-  - attack.defense-evasion
-  - attack.t1562
+  - attack.defense-impairment
+  - attack.t1685
 logsource:
   product: postgresql
   service: jsonlog
