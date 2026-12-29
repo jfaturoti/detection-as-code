@@ -29,7 +29,7 @@ python -m dac test
 | pg_password_guessing | 10+ failed PostgreSQL logins for one user from one host in 5 minutes | ATT&CK T1110.001 | high |
 | pg_role_privilege_escalation | A role given SUPERUSER, BYPASSRLS, CREATEROLE or REPLICATION, or a grant to PUBLIC | ATT&CK T1098 | critical |
 | pg_copy_program | COPY ... PROGRAM, which runs a shell command on the database server | ATT&CK T1059 | critical |
-| pg_audit_tampering | pgAudit or statement logging turned down, or the extension dropped | ATT&CK T1562 | high |
+| pg_audit_tampering | pgAudit or statement logging turned down, or the extension dropped | ATT&CK T1685 | high |
 | pg_phi_read_unexpected_role | A table in the `phi` schema read by a role outside the approved list | ATT&CK T1213 | high |
 | agent_denial_burst | 3+ denied tool calls from one AI agent in 10 minutes | ATLAS AML.T0051 | high |
 | agent_prompt_injection | Instructions aimed at the model found inside a tool's result | ATLAS AML.T0051 | medium |
