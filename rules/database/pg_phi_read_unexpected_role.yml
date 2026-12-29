@@ -1,0 +1,26 @@
+title: Patient data read by a role that shouldn't read it
+id: 674ce7d2-4ddc-593a-b513-7f62dc2f632e
+name: pg_phi_read_unexpected_role
+status: test
+runbook: docs/runbooks/pg_phi_read_unexpected_role.md
+description: pgAudit recorded a read of a table in the phi schema by a role that isn't in the phi_approved_roles lookup.
+references:
+  - https://attack.mitre.org/techniques/T1213/
+author: John Faturoti
+date: 2026-12-28
+tags:
+  - attack.collection
+  - attack.t1213
+logsource:
+  product: postgresql
+  service: jsonlog
+detection:
+  read:
+    message|startswith: 'AUDIT: OBJECT'
+    message|contains: ',READ,SELECT,TABLE,phi.'
+  approved:
+    user|expand: '%phi_approved_roles%'
+  condition: read and not approved
+falsepositives:
+  - A DBA investigating a data issue; require a ticket and break-glass access for this
+level: high

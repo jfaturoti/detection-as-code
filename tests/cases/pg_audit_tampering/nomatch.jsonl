@@ -1,0 +1,3 @@
+{"timestamp": "2026-12-28T10:00:00Z", "user": "dba_jordan", "dbname": "claims", "remote_host": "10.20.30.5", "error_severity": "LOG", "message": "AUDIT: SESSION,5,1,MISC,SET,,,SET statement_timeout = '5s',<not logged>"}
+{"timestamp": "2026-12-28T10:00:01Z", "user": "dba_jordan", "dbname": "claims", "remote_host": "10.20.30.5", "error_severity": "LOG", "message": "AUDIT: SESSION,6,1,DDL,CREATE EXTENSION,,,CREATE EXTENSION pgaudit,<not logged>"}
+{"timestamp": "2026-12-28T10:00:02Z", "user": "dba_jordan", "dbname": "claims", "remote_host": "10.20.30.5", "error_severity": "LOG", "message": "AUDIT: SESSION,7,1,READ,SELECT,,,SELECT current_setting('pgaudit.log'),<not logged>"}

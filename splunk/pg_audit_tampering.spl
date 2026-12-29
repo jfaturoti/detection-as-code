@@ -1,0 +1,7 @@
+``` PostgreSQL audit logging turned down or off | b2d09286-d541-58e5-90d8-8014b1f537a6 | level high | runbook docs/runbooks/pg_audit_tampering.md ```
+index="database" sourcetype="postgresql:json"
+| rex field=message "(?<messageMatch>(?i)\\b(ALTER\\s+SYSTEM|SET|ALTER\\s+(ROLE|DATABASE)\\b.+\\bSET)\\b.*\\b(pgaudit\\.log|log_statement|log_connections|logging_collector)\\b)"
+| eval messageCondition=if(isnotnull(messageMatch), "true", "false")
+| rex field=message "(?<messageMatch2>(?i)\\bDROP\\s+EXTENSION\\b.*\\bpgaudit\\b)"
+| eval messageCondition2=if(isnotnull(messageMatch2), "true", "false")
+| search (messageCondition="true" OR messageCondition2="true")

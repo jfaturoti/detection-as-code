@@ -1,0 +1,24 @@
+title: PostgreSQL COPY to or from a program
+id: ab95368a-fdcc-5771-8add-275c1ac38e6e
+name: pg_copy_program
+status: test
+runbook: docs/runbooks/pg_copy_program.md
+description: COPY ... PROGRAM runs a shell command on the database server as the postgres operating system user. Outside a known maintenance job it should never appear.
+references:
+  - https://attack.mitre.org/techniques/T1059/
+  - https://www.postgresql.org/docs/current/sql-copy.html
+author: John Faturoti
+date: 2026-12-28
+tags:
+  - attack.execution
+  - attack.t1059
+logsource:
+  product: postgresql
+  service: jsonlog
+detection:
+  selection:
+    message|re: '(?i)\bCOPY\b.+\b(FROM|TO)\s+PROGRAM\b'
+  condition: selection
+falsepositives:
+  - A documented export job that pipes through a compression program
+level: critical

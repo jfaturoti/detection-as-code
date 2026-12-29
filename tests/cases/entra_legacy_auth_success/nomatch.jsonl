@@ -1,0 +1,3 @@
+{"TimeGenerated": "2026-12-28T10:00:00Z", "UserPrincipalName": "kai@example.test", "ClientAppUsed": "Browser", "ResultType": "0", "IPAddress": "198.51.100.20"}
+{"TimeGenerated": "2026-12-28T10:00:01Z", "UserPrincipalName": "kai@example.test", "ClientAppUsed": "IMAP4", "ResultType": "50126", "IPAddress": "198.51.100.20"}
+{"TimeGenerated": "2026-12-28T10:00:02Z", "UserPrincipalName": "kai@example.test", "ClientAppUsed": "Mobile Apps and Desktop clients", "ResultType": "0", "IPAddress": "198.51.100.20"}

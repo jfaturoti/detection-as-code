@@ -1,0 +1,3 @@
+{"TimeGenerated": "2026-12-28T10:00:00Z", "OperationName": "Add member to role", "Result": "success", "RoleName": "Global Administrator", "InitiatedBy": "MS-PIM", "Target": "harper@example.test"}
+{"TimeGenerated": "2026-12-28T10:00:01Z", "OperationName": "Add member to role", "Result": "success", "RoleName": "Helpdesk Administrator", "InitiatedBy": "admin@example.test", "Target": "harper@example.test"}
+{"TimeGenerated": "2026-12-28T10:00:02Z", "OperationName": "Add member to role", "Result": "failure", "RoleName": "Global Administrator", "InitiatedBy": "admin@example.test", "Target": "harper@example.test"}

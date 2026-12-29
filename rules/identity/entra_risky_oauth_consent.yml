@@ -1,0 +1,32 @@
+title: User consented to an app with mail or file access
+id: 8613aa53-8b9f-59df-9ce8-c7ac0af5429b
+name: entra_risky_oauth_consent
+status: test
+runbook: docs/runbooks/entra_risky_oauth_consent.md
+description: A user, not an admin, granted a third-party app permission to read or send mail or read and write files. Consent phishing uses this to keep access after a password reset.
+references:
+  - https://attack.mitre.org/techniques/T1528/
+author: John Faturoti
+date: 2026-12-28
+tags:
+  - attack.credential-access
+  - attack.t1528
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  selection:
+    OperationName: Consent to application
+    Result: success
+    ConsentType: user
+  permissions:
+    Permissions|contains:
+      - Mail.Read
+      - Mail.Send
+      - Files.ReadWrite.All
+      - Sites.ReadWrite.All
+      - full_access_as_user
+  condition: selection and permissions
+falsepositives:
+  - Approved apps a user installs before admin consent is required; require admin consent for these permissions
+level: high

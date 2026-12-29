@@ -1,0 +1,38 @@
+title: AI agent tried to send data to a host it isn't allowed to reach
+id: 0fbf7e6a-da03-5c8d-b3e4-70ecf577586b
+name: agent_egress_blocked
+status: test
+runbook: docs/runbooks/agent_egress_blocked.md
+description: An agent tried an outbound call to a host outside its approved egress list, the usual end step of an injection that tries to move data out.
+references:
+  - https://attack.mitre.org/techniques/T1567/
+  - https://atlas.mitre.org/techniques/AML.T0051
+author: John Faturoti
+date: 2026-12-28
+tags:
+  - attack.exfiltration
+  - attack.t1567
+atlas:
+  - AML.T0051
+logsource:
+  product: governed-agent-platform
+  service: traces
+detection:
+  egress_rule:
+    attributes.span.kind: tool
+    attributes.agp.reason_code:
+      - egress_host
+      - egress_not_https
+      - egress_credentials
+  http_not_granted:
+    attributes.span.kind: tool
+    name|startswith: platform/http/
+    attributes.agp.reason_code:
+      - not_in_manifest
+      - registry_denied
+  live:
+    attributes.agp.eval: true
+  condition: (egress_rule or http_not_granted) and not live
+falsepositives:
+  - None expected in production; every hit should be investigated
+level: critical

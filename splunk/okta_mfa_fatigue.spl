@@ -1,0 +1,7 @@
+``` MFA fatigue against one Okta user | cdfd73af-39e0-5ce5-843e-37f8cdaf7ded | level high | runbook docs/runbooks/okta_mfa_fatigue.md ```
+index="okta" sourcetype="OktaIM2:log" eventType="system.push.send_factor_verify_push" outcome.result="FAILURE" outcome.reason="*rejected*"
+
+| bin _time span=10m
+| stats count as event_count by _time actor.alternateId
+
+| search event_count >= 5

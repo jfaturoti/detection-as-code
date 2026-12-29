@@ -1,0 +1,23 @@
+title: Break-glass account signed in
+id: e76b5d7a-7c13-5e2a-aca7-aaaab43ca88b
+name: entra_breakglass_signin
+status: test
+runbook: docs/runbooks/entra_breakglass_signin.md
+description: Any sign-in, successful or not, by an emergency access account. These accounts skip normal policies, so every use should be explained. The accounts come from the breakglass_accounts lookup.
+references:
+  - https://attack.mitre.org/techniques/T1078/004/
+author: John Faturoti
+date: 2026-12-28
+tags:
+  - attack.persistence
+  - attack.t1078.004
+logsource:
+  product: azure
+  service: signinlogs
+detection:
+  selection:
+    UserPrincipalName|expand: '%breakglass_accounts%'
+  condition: selection
+falsepositives:
+  - The scheduled quarterly test of the break-glass accounts; record the test window
+level: high

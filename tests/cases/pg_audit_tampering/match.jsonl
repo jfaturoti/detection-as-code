@@ -1,0 +1,4 @@
+{"timestamp": "2026-12-28T10:00:00Z", "user": "dba_jordan", "dbname": "claims", "remote_host": "10.20.30.5", "error_severity": "LOG", "message": "AUDIT: SESSION,1,1,MISC,ALTER SYSTEM,,,ALTER SYSTEM SET pgaudit.log = 'none',<not logged>"}
+{"timestamp": "2026-12-28T10:00:01Z", "user": "dba_jordan", "dbname": "claims", "remote_host": "10.20.30.5", "error_severity": "LOG", "message": "AUDIT: SESSION,2,1,MISC,SET,,,SET pgaudit.log = '',<not logged>"}
+{"timestamp": "2026-12-28T10:00:02Z", "user": "dba_jordan", "dbname": "claims", "remote_host": "10.20.30.5", "error_severity": "LOG", "message": "AUDIT: SESSION,3,1,DDL,DROP EXTENSION,,,DROP EXTENSION pgaudit,<not logged>"}
+{"timestamp": "2026-12-28T10:00:03Z", "user": "dba_jordan", "dbname": "claims", "remote_host": "10.20.30.5", "error_severity": "LOG", "message": "AUDIT: SESSION,4,1,ROLE,ALTER ROLE,,,ALTER ROLE app_claims SET log_statement = 'none',<not logged>"}

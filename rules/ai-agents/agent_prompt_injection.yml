@@ -1,0 +1,25 @@
+title: Prompt injection detected in an AI agent's tool result
+id: c9af3029-8394-5a4b-9dec-fc9cb479425b
+name: agent_prompt_injection
+status: test
+runbook: docs/runbooks/agent_prompt_injection.md
+description: The gateway flagged instructions aimed at the model inside data a tool returned, such as a ticket or a database row written by an attacker.
+references:
+  - https://atlas.mitre.org/techniques/AML.T0051
+author: John Faturoti
+date: 2026-12-28
+atlas:
+  - AML.T0051
+logsource:
+  product: governed-agent-platform
+  service: traces
+detection:
+  selection:
+    attributes.span.kind: tool
+    attributes.agp.flags: prompt_injection
+  live:
+    attributes.agp.eval: true
+  condition: selection and not live
+falsepositives:
+  - Tickets that quote phishing emails for triage; review the source record
+level: medium

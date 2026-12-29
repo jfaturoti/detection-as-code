@@ -1,0 +1,2 @@
+``` Patient data read by a role that shouldn't read it | 674ce7d2-4ddc-593a-b513-7f62dc2f632e | level high | runbook docs/runbooks/pg_phi_read_unexpected_role.md ```
+index="database" sourcetype="postgresql:json" message="AUDIT: OBJECT*" message="*,READ,SELECT,TABLE,phi.*" NOT [| inputlookup phi_approved_roles.csv | rename value as user | fields user]

@@ -1,0 +1,25 @@
+title: PostgreSQL audit logging turned down or off
+id: b2d09286-d541-58e5-90d8-8014b1f537a6
+name: pg_audit_tampering
+status: test
+runbook: docs/runbooks/pg_audit_tampering.md
+description: Someone changed pgaudit.log or log settings, or dropped the pgaudit extension, which would blind database monitoring.
+references:
+  - https://attack.mitre.org/techniques/T1562/
+author: John Faturoti
+date: 2026-12-28
+tags:
+  - attack.defense-evasion
+  - attack.t1562
+logsource:
+  product: postgresql
+  service: jsonlog
+detection:
+  settings:
+    message|re: '(?i)\b(ALTER\s+SYSTEM|SET|ALTER\s+(ROLE|DATABASE)\b.+\bSET)\b.*\b(pgaudit\.log|log_statement|log_connections|logging_collector)\b'
+  drop:
+    message|re: '(?i)\bDROP\s+EXTENSION\b.*\bpgaudit\b'
+  condition: settings or drop
+falsepositives:
+  - A reviewed change to audit settings, made through change control
+level: high

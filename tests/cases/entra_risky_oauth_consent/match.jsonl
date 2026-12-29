@@ -1,0 +1,2 @@
+{"TimeGenerated": "2026-12-28T10:00:00Z", "OperationName": "Consent to application", "Result": "success", "ConsentType": "user", "Permissions": "openid profile Mail.Read offline_access", "AppDisplayName": "PDF Signer Pro"}
+{"TimeGenerated": "2026-12-28T10:00:03Z", "OperationName": "Consent to application", "Result": "success", "ConsentType": "user", "Permissions": "Files.ReadWrite.All", "AppDisplayName": "PDF Signer Pro"}

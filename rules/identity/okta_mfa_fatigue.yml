@@ -1,0 +1,43 @@
+title: Okta push denied by user
+id: 1d8619b3-50d8-508f-af58-9fac46ac69fd
+name: okta_push_denied
+status: test
+description: A user rejected an Okta Verify push. Feeds the MFA fatigue correlation.
+author: John Faturoti
+date: 2026-12-28
+logsource:
+  product: okta
+  service: okta
+detection:
+  selection:
+    eventType: system.push.send_factor_verify_push
+    outcome.result: FAILURE
+    outcome.reason|contains: rejected
+  condition: selection
+level: informational
+---
+title: MFA fatigue against one Okta user
+id: cdfd73af-39e0-5ce5-843e-37f8cdaf7ded
+name: okta_mfa_fatigue
+status: test
+runbook: docs/runbooks/okta_mfa_fatigue.md
+description: Five or more rejected push prompts for one user within 10 minutes. Attackers with a stolen password send prompts until the user gives in and approves one.
+references:
+  - https://attack.mitre.org/techniques/T1621/
+author: John Faturoti
+date: 2026-12-28
+tags:
+  - attack.credential-access
+  - attack.t1621
+correlation:
+  type: event_count
+  rules:
+    - okta_push_denied
+  group-by:
+    - actor.alternateId
+  timespan: 10m
+  condition:
+    gte: 5
+falsepositives:
+  - A user whose phone keeps retrying an old session; confirm with the user before resetting
+level: high

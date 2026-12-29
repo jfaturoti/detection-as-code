@@ -1,0 +1,2 @@
+``` Prompt injection detected in an AI agent's tool result | c9af3029-8394-5a4b-9dec-fc9cb479425b | level medium | runbook docs/runbooks/agent_prompt_injection.md ```
+index="ai_agents" sourcetype="agp:traces" attributes.span.kind="tool" attributes.agp.flags="prompt_injection" NOT attributes.agp.eval=true

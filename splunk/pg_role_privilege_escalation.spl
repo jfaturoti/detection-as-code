@@ -1,0 +1,5 @@
+``` PostgreSQL role given superuser or broad grants | cbcc611b-45f6-50e0-884e-5268ab18d844 | level critical | runbook docs/runbooks/pg_role_privilege_escalation.md ```
+index="database" sourcetype="postgresql:json" message="AUDIT: SESSION*"
+| rex field=message "(?<messageMatch>(?i)\\b(SUPERUSER|BYPASSRLS|CREATEROLE|REPLICATION)\\b)"
+| eval messageCondition=if(isnotnull(messageMatch), "true", "false")
+| search (((message IN ("*,ROLE,ALTER ROLE,*", "*,ROLE,CREATE ROLE,*")) messageCondition="true") OR (message="*,ROLE,GRANT,*" message="*TO PUBLIC*"))

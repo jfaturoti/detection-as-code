@@ -1,0 +1,9 @@
+# Lists the rules reference as %name% placeholders. Tests expand them from this file;
+# `python -m dac convert` turns them into Splunk lookup files (splunk/lookups/<name>.csv),
+# so the lists can change without touching a detection.
+breakglass_accounts:
+  - bg-01@example.test
+  - bg-02@example.test
+phi_approved_roles:
+  - app_claims
+  - etl_loader

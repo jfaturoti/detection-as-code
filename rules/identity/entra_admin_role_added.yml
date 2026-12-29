@@ -1,0 +1,32 @@
+title: Global or privileged role added to an account
+id: e2a5bb85-5350-5ea5-a247-850809e53a36
+name: entra_admin_role_added
+status: test
+runbook: docs/runbooks/entra_admin_role_added.md
+description: An account was made a member of a highly privileged Entra ID role outside Privileged Identity Management.
+references:
+  - https://attack.mitre.org/techniques/T1098/003/
+author: John Faturoti
+date: 2026-12-28
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1098.003
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  selection:
+    OperationName: Add member to role
+    Result: success
+    RoleName:
+      - Global Administrator
+      - Privileged Role Administrator
+      - Application Administrator
+      - Exchange Administrator
+  pim:
+    InitiatedBy|contains: MS-PIM
+  condition: selection and not pim
+falsepositives:
+  - An approved permanent assignment made by hand; match it to a change ticket
+level: high

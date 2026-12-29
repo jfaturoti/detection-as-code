@@ -1,0 +1,85 @@
+{
+  "name": "detection-as-code coverage",
+  "domain": "enterprise-attack",
+  "description": "Techniques covered by rules in github.com/jfaturoti/detection-as-code",
+  "versions": {
+    "layer": "4.5",
+    "navigator": "5.1.0"
+  },
+  "gradient": {
+    "colors": [
+      "#c6dbef",
+      "#2171b5"
+    ],
+    "minValue": 0,
+    "maxValue": 2
+  },
+  "techniques": [
+    {
+      "techniqueID": "T1059",
+      "score": 1,
+      "comment": "pg_copy_program",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1078.004",
+      "score": 2,
+      "comment": "entra_breakglass_signin, entra_legacy_auth_success",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1098",
+      "score": 1,
+      "comment": "pg_role_privilege_escalation",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1098.003",
+      "score": 1,
+      "comment": "entra_admin_role_added",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1110.001",
+      "score": 1,
+      "comment": "pg_password_guessing",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1110.003",
+      "score": 1,
+      "comment": "okta_password_spray",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1213",
+      "score": 1,
+      "comment": "pg_phi_read_unexpected_role",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1528",
+      "score": 1,
+      "comment": "entra_risky_oauth_consent",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1562",
+      "score": 1,
+      "comment": "pg_audit_tampering",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1567",
+      "score": 1,
+      "comment": "agent_egress_blocked",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1621",
+      "score": 1,
+      "comment": "okta_mfa_fatigue",
+      "enabled": true
+    }
+  ]
+}

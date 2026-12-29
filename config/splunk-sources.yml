@@ -1,0 +1,19 @@
+# Where each log source lives in Splunk. Every converted search starts with these, so a
+# search reads only its own data. The sourcetypes are the usual ones from the Splunk add-ons
+# for Okta and Microsoft Azure; change them to match your environment, then run
+# `python -m dac convert`.
+- logsource: {product: okta, service: okta}
+  index: okta
+  sourcetype: "OktaIM2:log"
+- logsource: {product: azure, service: signinlogs}
+  index: azure
+  sourcetype: "azure:aad:signin"
+- logsource: {product: azure, service: auditlogs}
+  index: azure
+  sourcetype: "azure:aad:audit"
+- logsource: {product: postgresql, service: jsonlog}
+  index: database
+  sourcetype: "postgresql:json"
+- logsource: {product: governed-agent-platform, service: traces}
+  index: ai_agents
+  sourcetype: "agp:traces"

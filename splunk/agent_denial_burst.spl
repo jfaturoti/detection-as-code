@@ -1,0 +1,7 @@
+``` Burst of denied tool calls from one AI agent | cc8823ce-f4dd-5690-b4fd-8033fdd92de5 | level high | runbook docs/runbooks/agent_denial_burst.md ```
+index="ai_agents" sourcetype="agp:traces" attributes.span.kind="tool" (attributes.agp.reason_code IN ("not_in_manifest", "registry_denied", "sql_not_read_only", "phi_table", "db_refused", "egress_not_https", "egress_credentials", "egress_host")) NOT attributes.agp.eval=true
+
+| bin _time span=10m
+| stats count as event_count by _time attributes.agent.name
+
+| search event_count >= 3

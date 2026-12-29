@@ -1,0 +1,36 @@
+title: PostgreSQL role given superuser or broad grants
+id: cbcc611b-45f6-50e0-884e-5268ab18d844
+name: pg_role_privilege_escalation
+status: test
+runbook: docs/runbooks/pg_role_privilege_escalation.md
+description: pgAudit recorded a role being created or altered with SUPERUSER, BYPASSRLS, CREATEROLE or REPLICATION, or a grant to PUBLIC.
+references:
+  - https://attack.mitre.org/techniques/T1098/
+author: John Faturoti
+date: 2026-12-28
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1098
+logsource:
+  product: postgresql
+  service: jsonlog
+detection:
+  audit:
+    message|startswith: 'AUDIT: SESSION'
+  role_change:
+    message|contains:
+      - ',ROLE,ALTER ROLE,'
+      - ',ROLE,CREATE ROLE,'
+  # Whole words only, so NOSUPERUSER (which removes the privilege) doesn't count, but
+  # "NOSUPERUSER CREATEROLE" (which removes one and grants another) still does.
+  dangerous:
+    message|re: '(?i)\b(SUPERUSER|BYPASSRLS|CREATEROLE|REPLICATION)\b'
+  grant_public:
+    message|contains|all:
+      - ',ROLE,GRANT,'
+      - TO PUBLIC
+  condition: audit and ((role_change and dangerous) or grant_public)
+falsepositives:
+  - A planned change by the DBA team under an approved change ticket
+level: critical

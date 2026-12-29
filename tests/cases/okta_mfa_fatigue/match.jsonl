@@ -1,0 +1,6 @@
+{"published": "2026-12-28T10:00:00Z", "eventType": "system.push.send_factor_verify_push", "outcome": {"result": "FAILURE", "reason": "User rejected Okta push verify"}, "actor": {"alternateId": "avery@example.test"}}
+{"published": "2026-12-28T10:01:00Z", "eventType": "system.push.send_factor_verify_push", "outcome": {"result": "FAILURE", "reason": "User rejected Okta push verify"}, "actor": {"alternateId": "avery@example.test"}}
+{"published": "2026-12-28T10:02:00Z", "eventType": "system.push.send_factor_verify_push", "outcome": {"result": "FAILURE", "reason": "User rejected Okta push verify"}, "actor": {"alternateId": "avery@example.test"}}
+{"published": "2026-12-28T10:03:00Z", "eventType": "system.push.send_factor_verify_push", "outcome": {"result": "FAILURE", "reason": "User rejected Okta push verify"}, "actor": {"alternateId": "avery@example.test"}}
+{"published": "2026-12-28T10:04:00Z", "eventType": "system.push.send_factor_verify_push", "outcome": {"result": "FAILURE", "reason": "User rejected Okta push verify"}, "actor": {"alternateId": "avery@example.test"}}
+{"published": "2026-12-28T10:05:00Z", "eventType": "system.push.send_factor_verify_push", "outcome": {"result": "FAILURE", "reason": "User rejected Okta push verify"}, "actor": {"alternateId": "avery@example.test"}}

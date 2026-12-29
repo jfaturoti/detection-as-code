@@ -1,0 +1,2 @@
+``` Global or privileged role added to an account | e2a5bb85-5350-5ea5-a247-850809e53a36 | level high | runbook docs/runbooks/entra_admin_role_added.md ```
+index="azure" sourcetype="azure:aad:audit" OperationName="Add member to role" Result="success" (RoleName IN ("Global Administrator", "Privileged Role Administrator", "Application Administrator", "Exchange Administrator")) NOT InitiatedBy="*MS-PIM*"

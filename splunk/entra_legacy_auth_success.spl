@@ -1,0 +1,2 @@
+``` Successful sign-in over legacy authentication | b1e086bd-eb7f-565c-942a-64cdca79dc1f | level medium | runbook docs/runbooks/entra_legacy_auth_success.md ```
+index="azure" sourcetype="azure:aad:signin" ResultType=0 (ClientAppUsed IN ("IMAP4", "POP3", "Authenticated SMTP", "Exchange ActiveSync", "Other clients"))

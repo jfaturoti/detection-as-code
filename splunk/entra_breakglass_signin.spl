@@ -1,0 +1,2 @@
+``` Break-glass account signed in | e76b5d7a-7c13-5e2a-aca7-aaaab43ca88b | level high | runbook docs/runbooks/entra_breakglass_signin.md ```
+index="azure" sourcetype="azure:aad:signin" [| inputlookup breakglass_accounts.csv | rename value as UserPrincipalName | fields UserPrincipalName]

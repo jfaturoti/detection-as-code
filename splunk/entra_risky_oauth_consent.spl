@@ -1,0 +1,2 @@
+``` User consented to an app with mail or file access | 8613aa53-8b9f-59df-9ce8-c7ac0af5429b | level high | runbook docs/runbooks/entra_risky_oauth_consent.md ```
+index="azure" sourcetype="azure:aad:audit" OperationName="Consent to application" Result="success" ConsentType="user" (Permissions IN ("*Mail.Read*", "*Mail.Send*", "*Files.ReadWrite.All*", "*Sites.ReadWrite.All*", "*full_access_as_user*"))

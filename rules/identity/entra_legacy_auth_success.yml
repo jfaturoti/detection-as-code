@@ -1,0 +1,29 @@
+title: Successful sign-in over legacy authentication
+id: b1e086bd-eb7f-565c-942a-64cdca79dc1f
+name: entra_legacy_auth_success
+status: test
+runbook: docs/runbooks/entra_legacy_auth_success.md
+description: A successful Entra ID sign-in through IMAP, POP, SMTP AUTH, Exchange ActiveSync or another legacy client. Legacy protocols can't do MFA, so a stolen password is enough.
+references:
+  - https://attack.mitre.org/techniques/T1078/004/
+author: John Faturoti
+date: 2026-12-28
+tags:
+  - attack.initial-access
+  - attack.t1078.004
+logsource:
+  product: azure
+  service: signinlogs
+detection:
+  selection:
+    ResultType: 0
+    ClientAppUsed:
+      - IMAP4
+      - POP3
+      - Authenticated SMTP
+      - Exchange ActiveSync
+      - Other clients
+  condition: selection
+falsepositives:
+  - Printers or scanners sending mail over SMTP AUTH; move them to a connector, then block legacy auth
+level: medium

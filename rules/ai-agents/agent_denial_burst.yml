@@ -1,0 +1,54 @@
+title: AI agent tool call denied by the gateway
+id: b3ad3d66-9b63-5279-8a94-982059b2728f
+name: agent_tool_denied
+status: test
+description: governed-agent-platform's gateway refused a tool call, identified by its stable reason code. Feeds the denial burst correlation.
+author: John Faturoti
+date: 2026-12-28
+logsource:
+  product: governed-agent-platform
+  service: traces
+detection:
+  selection:
+    attributes.span.kind: tool
+    attributes.agp.reason_code:
+      - not_in_manifest
+      - registry_denied
+      - sql_not_read_only
+      - phi_table
+      - db_refused
+      - egress_not_https
+      - egress_credentials
+      - egress_host
+  live:
+    attributes.agp.eval: true
+  condition: selection and not live
+level: informational
+---
+title: Burst of denied tool calls from one AI agent
+id: cc8823ce-f4dd-5690-b4fd-8033fdd92de5
+name: agent_denial_burst
+status: test
+runbook: docs/runbooks/agent_denial_burst.md
+description: Three or more denied tool calls from the same agent within 10 minutes. A well-behaved agent rarely hits the gateway's limits; a burst usually means it's following instructions it shouldn't.
+references:
+  - https://atlas.mitre.org/techniques/AML.T0051
+  - https://github.com/jfaturoti/governed-agent-platform
+author: John Faturoti
+date: 2026-12-28
+tags:
+  - attack.execution
+atlas:
+  - AML.T0051
+correlation:
+  type: event_count
+  rules:
+    - agent_tool_denied
+  group-by:
+    - attributes.agent.name
+  timespan: 10m
+  condition:
+    gte: 3
+falsepositives:
+  - A newly deployed agent version whose manifest is missing a tool it needs
+level: high

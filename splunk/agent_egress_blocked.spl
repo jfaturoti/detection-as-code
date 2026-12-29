@@ -1,0 +1,2 @@
+``` AI agent tried to send data to a host it isn't allowed to reach | 0fbf7e6a-da03-5c8d-b3e4-70ecf577586b | level critical | runbook docs/runbooks/agent_egress_blocked.md ```
+index="ai_agents" sourcetype="agp:traces" ((attributes.span.kind="tool" (attributes.agp.reason_code IN ("egress_host", "egress_not_https", "egress_credentials"))) OR (attributes.span.kind="tool" name="platform/http/*" (attributes.agp.reason_code IN ("not_in_manifest", "registry_denied")))) NOT attributes.agp.eval=true
